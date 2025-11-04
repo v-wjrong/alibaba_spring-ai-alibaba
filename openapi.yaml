@@ -1,0 +1,505 @@
+openapi: 3.0.0
+info:
+  title: alibaba/spring-ai-alibaba
+  version: 1.0.0
+  description: alibaba/spring-ai-alibaba
+servers:
+- url: http://localhost:8080
+  description: Local development server
+paths:
+  /list-apps:
+    get:
+      tags:
+      - AgentController
+      summary: listApps
+      description: ''
+      operationId: spring-ai-alibaba-studio_com.alibaba.cloud.ai.agent.controller.AgentController#listApps
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: string
+      deprecated: false
+  /debug/trace/{eventId}:
+    get:
+      tags:
+      - DebugController
+      summary: getTraceDict
+      description: ''
+      operationId: spring-ai-alibaba-studio_com.alibaba.cloud.ai.agent.controller.DebugController#getTraceDict
+      parameters:
+      - in: path
+        name: eventId
+        required: true
+        description: ''
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+      deprecated: false
+  /debug/trace/session/{sessionId}:
+    get:
+      tags:
+      - DebugController
+      summary: getSessionTrace
+      description: ''
+      operationId: spring-ai-alibaba-studio_com.alibaba.cloud.ai.agent.controller.DebugController#getSessionTrace
+      parameters:
+      - in: path
+        name: sessionId
+        required: true
+        description: ''
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+      deprecated: false
+  /run:
+    post:
+      tags:
+      - ExecutionController
+      summary: agentRun
+      description: ''
+      operationId: spring-ai-alibaba-studio_com.alibaba.cloud.ai.agent.controller.ExecutionController#agentRun
+      requestBody:
+        description: ''
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/com.alibaba.cloud.ai.agent.dto.AgentRunRequest'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/com.alibaba.cloud.ai.graph.NodeOutput'
+      deprecated: false
+  /:
+    post:
+      tags:
+      - ExecutionController
+      summary: copilotKit
+      description: ''
+      operationId: spring-ai-alibaba-studio_com.alibaba.cloud.ai.agent.controller.ExecutionController#copilotKit
+      requestBody:
+        description: ''
+        content:
+          application/json:
+            schema:
+              type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+      deprecated: false
+  /run_sse:
+    post:
+      tags:
+      - ExecutionController
+      summary: agentRunSse
+      description: ''
+      operationId: spring-ai-alibaba-studio_com.alibaba.cloud.ai.agent.controller.ExecutionController#agentRunSse
+      requestBody:
+        description: ''
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/com.alibaba.cloud.ai.agent.dto.AgentRunRequest'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+      deprecated: false
+  /studio/api/observation/getAll:
+    get:
+      tags:
+      - ObservationApiController
+      summary: getAll
+      description: ''
+      operationId: spring-ai-alibaba-studio_com.alibaba.cloud.ai.agent.controller.ObservationApiController#getAll
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/com.alibaba.cloud.ai.agent.controller.R'
+      deprecated: false
+  /studio/api/observation/getAITraceInfo:
+    get:
+      tags:
+      - ObservationApiController
+      summary: getAITraceInfo
+      description: ''
+      operationId: spring-ai-alibaba-studio_com.alibaba.cloud.ai.agent.controller.ObservationApiController#getAITraceInfo
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/com.alibaba.cloud.ai.agent.controller.R'
+      deprecated: false
+  /studio/api/observation/detail:
+    get:
+      tags:
+      - ObservationApiController
+      summary: detail
+      description: ''
+      operationId: spring-ai-alibaba-studio_com.alibaba.cloud.ai.agent.controller.ObservationApiController#detail
+      parameters:
+      - in: query
+        name: traceId
+        required: true
+        description: ''
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/com.alibaba.cloud.ai.agent.controller.R'
+      deprecated: false
+  /studio/api/observation/clearAll:
+    get:
+      tags:
+      - ObservationApiController
+      summary: clearAll
+      description: ''
+      operationId: spring-ai-alibaba-studio_com.alibaba.cloud.ai.agent.controller.ObservationApiController#clearAll
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/com.alibaba.cloud.ai.agent.controller.R'
+      deprecated: false
+  /studio/api/observation/chatClient:
+    get:
+      tags:
+      - ObservationApiController
+      summary: chatClient
+      description: ''
+      operationId: spring-ai-alibaba-studio_com.alibaba.cloud.ai.agent.controller.ObservationApiController#chatClient
+      parameters:
+      - in: query
+        name: input
+        required: true
+        description: ''
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/com.alibaba.cloud.ai.agent.controller.R'
+      deprecated: false
+  /studio/api/observation/chatModel:
+    get:
+      tags:
+      - ObservationApiController
+      summary: chatModel
+      description: ''
+      operationId: spring-ai-alibaba-studio_com.alibaba.cloud.ai.agent.controller.ObservationApiController#chatModel
+      parameters:
+      - in: query
+        name: input
+        required: true
+        description: ''
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/com.alibaba.cloud.ai.agent.controller.R'
+      deprecated: false
+  /apps/{appName}/users/{userId}/sessions/{sessionId}:
+    get:
+      tags:
+      - SessionController
+      summary: getSession
+      description: ''
+      operationId: spring-ai-alibaba-studio_com.alibaba.cloud.ai.agent.controller.SessionController#getSession
+      parameters:
+      - in: path
+        name: appName
+        required: true
+        description: ''
+        schema:
+          type: string
+      - in: path
+        name: userId
+        required: true
+        description: ''
+        schema:
+          type: string
+      - in: path
+        name: sessionId
+        required: true
+        description: ''
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/com.alibaba.cloud.ai.agent.dto.Session'
+      deprecated: false
+    post:
+      tags:
+      - SessionController
+      summary: createSessionWithId
+      description: ''
+      operationId: spring-ai-alibaba-studio_com.alibaba.cloud.ai.agent.controller.SessionController#createSessionWithId
+      parameters:
+      - in: path
+        name: appName
+        required: true
+        description: ''
+        schema:
+          type: string
+      - in: path
+        name: userId
+        required: true
+        description: ''
+        schema:
+          type: string
+      - in: path
+        name: sessionId
+        required: true
+        description: ''
+        schema:
+          type: string
+      requestBody:
+        description: ''
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties:
+                type: object
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/com.alibaba.cloud.ai.agent.dto.Session'
+      deprecated: false
+    delete:
+      tags:
+      - SessionController
+      summary: deleteSession
+      description: ''
+      operationId: spring-ai-alibaba-studio_com.alibaba.cloud.ai.agent.controller.SessionController#deleteSession
+      parameters:
+      - in: path
+        name: appName
+        required: true
+        description: ''
+        schema:
+          type: string
+      - in: path
+        name: userId
+        required: true
+        description: ''
+        schema:
+          type: string
+      - in: path
+        name: sessionId
+        required: true
+        description: ''
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+      deprecated: false
+  /apps/{appName}/users/{userId}/sessions:
+    get:
+      tags:
+      - SessionController
+      summary: listSessions
+      description: ''
+      operationId: spring-ai-alibaba-studio_com.alibaba.cloud.ai.agent.controller.SessionController#listSessions
+      parameters:
+      - in: path
+        name: appName
+        required: true
+        description: ''
+        schema:
+          type: string
+      - in: path
+        name: userId
+        required: true
+        description: ''
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/com.alibaba.cloud.ai.agent.dto.Session'
+      deprecated: false
+    post:
+      tags:
+      - SessionController
+      summary: createSession
+      description: ''
+      operationId: spring-ai-alibaba-studio_com.alibaba.cloud.ai.agent.controller.SessionController#createSession
+      parameters:
+      - in: path
+        name: appName
+        required: true
+        description: ''
+        schema:
+          type: string
+      - in: path
+        name: userId
+        required: true
+        description: ''
+        schema:
+          type: string
+      requestBody:
+        description: ''
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties:
+                type: object
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/com.alibaba.cloud.ai.agent.dto.Session'
+      deprecated: false
+components:
+  schemas:
+    com.alibaba.cloud.ai.agent.dto.AgentRunRequest:
+      type: object
+      description: ''
+      properties:
+        appName:
+          type: string
+          description: ''
+        userId:
+          type: string
+          description: ''
+        sessionId:
+          type: string
+          description: ''
+        newMessage:
+          type: object
+          description: ''
+        stateDelta:
+          type: object
+          additionalProperties:
+            type: object
+          description: ''
+    com.alibaba.cloud.ai.graph.OverAllState:
+      type: object
+      description: ''
+      properties:
+        data:
+          type: object
+          additionalProperties:
+            type: object
+          description: ''
+        keyStrategies:
+          type: object
+          additionalProperties:
+            type: object
+          description: ''
+        store:
+          type: object
+          description: ''
+    com.alibaba.cloud.ai.graph.NodeOutput:
+      type: object
+      description: ''
+      properties:
+        node:
+          type: string
+          description: ''
+        state:
+          $ref: '#/components/schemas/com.alibaba.cloud.ai.graph.OverAllState'
+          description: ''
+    com.alibaba.cloud.ai.agent.controller.R:
+      type: object
+      description: ''
+      properties:
+        code:
+          type: integer
+          format: int32
+          description: ''
+        msg:
+          type: string
+          description: ''
+        data:
+          type: object
+          description: ''
+        timestamp:
+          type: integer
+          format: int64
+          description: ''
+        requestId:
+          type: string
+          description: ''
+    com.alibaba.cloud.ai.agent.dto.Session:
+      type: object
+      description: ''
+      properties:
+        id:
+          type: string
+          description: ''
+        appName:
+          type: string
+          description: ''
+        userId:
+          type: string
+          description: ''
+        lastUpdateTime:
+          type: string
+          format: date-time
+          description: ''
